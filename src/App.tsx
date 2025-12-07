@@ -9,16 +9,21 @@ function App() {
   useEffect(() => {
     liff
       .init({
-        liffId: import.meta.env.VITE_LIFF_ID
+        liffId: import.meta.env.VITE_LIFF_ID,
+        withLoginOnExternalBrowser: true
       })
       .then(() => {
-        setMessage("LIFF init succeeded.");
+        if (!liff.isLoggedIn()) {
+          liff.login();
+        } else {
+          setMessage("LIFF init succeeded.");
+        }
       })
       .catch((e: Error) => {
         setMessage("LIFF init failed.");
         setError(`${e}`);
       });
-  });
+  }, []);
 
   return (
     <div className="App">
