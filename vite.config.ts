@@ -6,6 +6,6 @@ export default defineConfig({
   plugins: [react()],
   server: {
     host: true,  // Allow access from ngrok and other external hosts
-    allowedHosts: ['.ngrok-free.app']  // すべての*.ngrok-free.appを許可
+    allowedHosts: ['.ngrok-free.app', '.onrender.com']
   }
 });
