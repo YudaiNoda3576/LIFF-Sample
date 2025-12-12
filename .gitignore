@@ -16,6 +16,7 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+.env.ngrok
 api/.env
 
 # Editor directories and files

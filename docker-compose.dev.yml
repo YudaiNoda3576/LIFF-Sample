@@ -1,0 +1,65 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: liff_todo_development
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - liff-network
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    command: bundle exec rails server -b 0.0.0.0
+    volumes:
+      - ./api:/app
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/liff_todo_development
+      RAILS_ENV: development
+      LINE_CHANNEL_ID: ${LINE_CHANNEL_ID}
+    stdin_open: true
+    tty: true
+    networks:
+      - liff-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+    environment:
+      VITE_LIFF_ID: ${VITE_LIFF_ID}
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:3000}
+    stdin_open: true
+    tty: true
+    networks:
+      - liff-network
+
+volumes:
+  postgres_data:
+
+networks:
+  liff-network:
+    driver: bridge

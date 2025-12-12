@@ -4,7 +4,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:docker": "docker-compose -f docker-compose.dev.yml up",
+    "ngrok": "./scripts/start-ngrok.sh",
+    "ngrok:frontend": "ngrok http 5173",
+    "ngrok:api": "ngrok http 3000"
   },
   "dependencies": {
     "@line/liff": "2.27.3",
