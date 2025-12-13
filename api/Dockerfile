@@ -21,5 +21,5 @@ COPY . .
 # Expose port
 EXPOSE 3000
 
-# Start server
-CMD ["bundle", "exec", "rails", "server", "-b", "0.0.0.0"]
+# Start server (run migrations before starting)
+CMD ["sh", "-c", "bundle exec rails db:migrate && bundle exec rails server -b 0.0.0.0"]

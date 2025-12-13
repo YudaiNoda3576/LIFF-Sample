@@ -36,9 +36,6 @@ services:
       - key: BACKEND_URL
         value: https://liff-app-api.onrender.com
 
-    # マイグレーション自動実行
-    preDeployCommand: bundle exec rails db:migrate
-
     # 自動デプロイ
     autoDeploy: true
 
