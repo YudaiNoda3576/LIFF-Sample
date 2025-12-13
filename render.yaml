@@ -2,7 +2,7 @@ databases:
   - name: liff-app-db
     databaseName: liff_todo_production
     user: liff_user
-    plan: starter
+    plan: free
     region: singapore
 
 services:
@@ -13,7 +13,7 @@ services:
     name: liff-app-api
     env: docker
     region: singapore
-    plan: starter
+    plan: free
     rootDir: api
     dockerfilePath: Dockerfile
 
@@ -47,11 +47,12 @@ services:
   # -------------------------------------------------
   - type: web
     name: liff-app-frontend
+    runtime: static
     rootDir: .
     buildCommand: |
       npm install --frozen-lockfile
       npm run build
-    publishDir: dist
+    staticPublishPath: ./dist
 
     envVars:
       - key: VITE_API_URL
