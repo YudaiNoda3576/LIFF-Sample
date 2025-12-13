@@ -45,7 +45,7 @@ services:
   # -------------------------------------------------
   # React Frontend (Static Hosting)
   # -------------------------------------------------
-  - type: static
+  - type: web
     name: liff-app-frontend
     rootDir: .
     buildCommand: |
